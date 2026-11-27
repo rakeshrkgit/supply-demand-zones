@@ -1,6 +1,8 @@
 # NIFTY 50 Supply and Demand Zones
 
-A small React app that marks three-bar swing highs/lows and full swing-candle supply/demand ranges on the supplied NIFTY 50 daily data.
+A small React app that switches between daily, weekly, and monthly NIFTY 50 swing analysis. Weekly and monthly candles are aggregated from the supplied daily data. Swing highs/lows use a configurable 1–20 right-candle window and a left window three times as large. The chart also shows BUY/SELL signals for 9/25 EMA crossovers after confirmed swing lows/highs.
+
+The bundled `data/nifty-50.csv` contains the cleaned historical dataset from 2007-09-17 through 2026-05-29.
 
 ## Start
 

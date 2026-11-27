@@ -32,6 +32,7 @@ async function serveFile(response, pathname) {
     const content = await readFile(filePath);
     response.writeHead(200, {
       'content-type': CONTENT_TYPES.get(extname(filePath)) ?? 'application/octet-stream',
+      'cache-control': 'no-store',
     });
     response.end(content);
   } catch {
@@ -41,7 +42,7 @@ async function serveFile(response, pathname) {
 
 async function main() {
   const csvText = await readFile(DATA_FILE, 'utf8');
-  const analysis = analyzeCandles(parseCandles(csvText));
+  const candles = parseCandles(csvText);
 
   const server = createServer(async (request, response) => {
     const url = new URL(request.url, `http://${request.headers.host ?? 'localhost'}`);
@@ -50,7 +51,18 @@ async function main() {
         sendJson(response, 405, { error: 'Only GET is supported.' });
         return;
       }
-      sendJson(response, 200, analysis);
+      const depthValue = url.searchParams.get('depth') ?? '3';
+      const depth = Number(depthValue);
+      if (!/^\d+$/.test(depthValue) || !Number.isInteger(depth) || depth < 1 || depth > 20) {
+        sendJson(response, 400, { error: 'Swing depth must be an integer from 1 to 20.' });
+        return;
+      }
+      const timeframe = url.searchParams.get('timeframe') ?? 'daily';
+      if (!['daily', 'weekly', 'monthly'].includes(timeframe)) {
+        sendJson(response, 400, { error: 'Timeframe must be daily, weekly, or monthly.' });
+        return;
+      }
+      sendJson(response, 200, analyzeCandles(candles, depth, timeframe));
       return;
     }
 

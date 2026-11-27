@@ -16,7 +16,8 @@ h1 { margin-bottom: 8px; font: 800 clamp(32px, 5vw, 46px)/1.08 'Manrope', sans-s
 h1 span { color: #8eaf97; font-weight: 500; }
 .subtitle { margin-bottom: 0; color: #87978c; font-size: 14px; }
 .method-pill { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #35483b; border-radius: 5px; color: #a6c5ac; font-size: 9px; }
-.method-icon { font-size: 16px; }
+.analysis-controls { display: flex; align-items: center; gap: 10px; }
+.method-pill select { min-width: 48px; padding: 5px 7px; border: 1px solid #43594a; border-radius: 4px; background: #17231b; color: #e4ebe5; font: 600 12px 'DM Mono', monospace; }
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
 .stat-card, .chart-card, .message-card { border: 1px solid #2b3930; border-radius: 8px; background: linear-gradient(140deg, rgba(29, 42, 33, .83), rgba(20, 29, 23, .91)); }
 .stat-card { min-height: 106px; padding: 16px 18px; }
@@ -31,20 +32,57 @@ h1 span { color: #8eaf97; font-weight: 500; }
 .chart-heading h2 { margin-bottom: 4px; font: 700 15px 'Manrope', sans-serif; }
 .chart-heading p { margin-bottom: 0; color: #849187; font: 10px 'DM Mono', monospace; }
 .chart-heading p span { padding: 0 4px; color: #506057; }
+.pnl-chip { display: grid; gap: 3px; padding: 9px 12px; border: 1px solid #35483b; border-radius: 5px; text-align: right; }
+.pnl-chip span, .pnl-chip small { color: #87978c; font: 8px 'DM Mono', monospace; letter-spacing: .06em; }
+.pnl-chip strong { font: 700 18px 'Manrope', sans-serif; }
+.pnl-positive strong { color: #83c69a; }
+.pnl-negative strong { color: #dc857b; }
+.trades-section { padding: 16px 20px; border-top: 1px solid #29372e; }
+.trades-section h3 { margin: 0 0 10px; color: #dbe6dd; font: 700 12px 'Manrope', sans-serif; }
+.trades-table-wrap { overflow-x: auto; }
+.trades-table { width: 100%; border-collapse: collapse; color: #b4c1b7; font: 10px 'DM Mono', monospace; text-align: left; }
+.trades-table th { padding: 8px 10px; color: #829187; font-size: 8px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; }
+.trades-table td { padding: 9px 10px; border-top: 1px solid #29372e; white-space: nowrap; }
+.trades-empty { margin: 0; color: #87978c; font-size: 11px; }
 .legend { display: flex; align-items: center; gap: 17px; color: #9aa79d; font-size: 8px; }
 .legend span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .legend-swatch { display: inline-block; width: 13px; height: 8px; border-radius: 2px; }
 .supply-swatch { background: rgba(190, 93, 81, .62); border: 1px solid #bd7369; }
 .demand-swatch { background: rgba(87, 154, 113, .5); border: 1px solid #73ab83; }
+.cpr-swatch { background: rgba(111, 174, 190, .24); border: 1px solid #83bdca; }
+.ema-swatch { background: #e8c66a; border: 1px solid #e8c66a; }
+.ema25-swatch { background: #81b6d1; border: 1px solid #81b6d1; }
+.signal-key { display: inline-grid; width: 13px; height: 13px; place-items: center; border-radius: 3px; color: #101713; font: 700 8px 'DM Mono', monospace; }
+.buy-key { background: #83c69a; }
+.sell-key { background: #dc857b; }
 .legend-mark { font-style: normal; font-size: 10px; }
 .high-mark { color: #e59084; }
 .low-mark { color: #91caa4; }
 .chart-scroll { overflow-x: auto; padding: 7px 12px 0; scrollbar-color: #3d5143 #18211b; }
 .chart { display: block; width: 100%; min-width: 720px; height: auto; }
+.chart { touch-action: pan-x; }
+.chart-crosshair line { stroke: #d5e2da; stroke-width: .8; stroke-dasharray: 3 4; opacity: .75; pointer-events: none; }
+.cpr-insight { display: grid; grid-template-columns: minmax(130px, .65fr) minmax(210px, 1.1fr) 2fr; align-items: center; gap: 18px; margin: 0 12px 12px; padding: 13px 15px; border: 1px solid #304239; border-radius: 6px; background: rgba(20, 31, 26, .9); color: #b7c8bc; }
+.cpr-insight-price, .cpr-insight-range { display: grid; gap: 3px; }
+.cpr-insight span { color: #82968a; font: 9px 'DM Mono', monospace; letter-spacing: .08em; }
+.cpr-insight strong { color: #e0ece4; font: 600 14px 'DM Sans', sans-serif; }
+.cpr-insight small { color: #819287; font: 10px 'DM Mono', monospace; }
+.cpr-insight p { margin: 0; color: #a9b9ad; font-size: 12px; line-height: 1.5; }
+.cpr-insight p strong { font-size: inherit; }
 .grid-line { stroke: #2a382f; stroke-width: 1; stroke-dasharray: 2 5; }
 .axis-label { fill: #849187; font: 10px 'DM Mono', monospace; }
 .zone-supply { fill: rgba(181, 82, 72, .15); stroke: rgba(209, 117, 106, .48); stroke-width: .8; }
 .zone-demand { fill: rgba(68, 144, 96, .15); stroke: rgba(106, 184, 130, .48); stroke-width: .8; }
+.cpr-band { fill: rgba(92, 161, 180, .12); }
+.cpr-pivot { stroke: #b1dbe2; stroke-width: 1.2; }
+.cpr-boundary { stroke: #76aebb; stroke-width: .8; stroke-dasharray: 3 2; }
+.ema-line { fill: none; stroke: #e8c66a; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ema-long-line { stroke: #81b6d1; stroke-width: 1.5; }
+.trade-signal rect { stroke: #101713; stroke-width: 1; }
+.ema-cross-point { fill: #f3f5ed; stroke: #101713; stroke-width: 1.2; }
+.trade-signal text { fill: #101713; font: 700 7px 'DM Mono', monospace; pointer-events: none; }
+.signal-buy rect { fill: #83c69a; }
+.signal-sell rect { fill: #dc857b; }
 .wick { stroke-width: 1.2; }
 .candle { stroke-width: .5; }
 .bullish { stroke: #83c69a; fill: #83c69a; }
@@ -63,10 +101,14 @@ h1 span { color: #8eaf97; font-weight: 500; }
 @media (max-width: 760px) {
   .page-shell { width: min(100% - 28px, 1240px); }
   .intro { align-items: start; gap: 15px; flex-direction: column; padding-top: 33px; }
+  .analysis-controls { flex-wrap: wrap; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .stat-card { min-height: 96px; padding: 13px; }
   .chart-heading { align-items: start; gap: 15px; flex-direction: column; }
+  .pnl-chip { text-align: left; }
   .legend { flex-wrap: wrap; gap: 10px 15px; }
+  .cpr-insight { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cpr-insight p { grid-column: 1 / -1; }
   .chart-footer, .page-footer { font-size: 7px; }
 }
 @media (max-width: 420px) {

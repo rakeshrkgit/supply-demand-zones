@@ -10,9 +10,11 @@ test('analyzes the supplied NIFTY 50 dataset', async () => {
   const csv = await readFile(fileURLToPath(datasetPath), 'utf8');
   const analysis = analyzeCandles(parseCandles(csv));
 
-  assert.equal(analysis.candles.length, 249);
-  assert.equal(analysis.candles[0].time, '2024-10-01');
-  assert.equal(analysis.candles.at(-1).time, '2025-09-30');
-  assert.equal(analysis.swings.length, 47);
+  assert.equal(analysis.candles.length, 4585);
+  assert.equal(analysis.candles[0].time, '2007-09-17');
+  assert.equal(analysis.candles.at(-1).time, '2026-05-29');
+  assert.equal(analysis.swings.length, 508);
   assert.equal(analysis.zones.length, analysis.swings.length);
+  assert.equal(analysis.ema.length, analysis.candles.length);
+  assert.equal(analysis.timeframe, 'daily');
 });
